@@ -159,6 +159,25 @@ export function Footer() {
               <ShieldCheck aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
               <span>Conforme a normativa SUNAT para comprobantes de pago electrónicos.</span>
             </div>
+
+            <a
+              href="https://www.breicorpcapital.pe"
+              target="_blank"
+              rel="noopener"
+              aria-label="Visitar BREICORP CAPITAL, financiamiento para MYPES e inversiones con respaldo inmobiliario"
+              className="group mt-4 flex max-w-sm items-start gap-3 rounded-xl border border-neutral-800 bg-neutral-900/60 px-3.5 py-3.5 transition-[border-color,background-color] duration-150 hover:border-orange-500/60 hover:bg-neutral-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-400"
+            >
+              <span className="mt-0.5 h-2.5 w-2.5 shrink-0 rounded-full bg-orange-500 shadow-[0_0_0_4px_rgba(238,60,6,0.12)]" aria-hidden="true" />
+              <span className="min-w-0 flex-1">
+                <span className="block text-xs font-black uppercase tracking-[0.14em] text-white">
+                  BREICORP CAPITAL
+                </span>
+                <span className="mt-1 block text-xs leading-5 text-neutral-400">
+                  Financiamiento para MYPES e inversiones con respaldo inmobiliario
+                </span>
+              </span>
+              <ArrowUpRight aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-neutral-500 transition-colors group-hover:text-orange-400" />
+            </a>
           </section>
 
           <nav aria-labelledby="footer-platform-heading" className="order-3 lg:order-2">

@@ -39,7 +39,7 @@ Antes de crear o actualizar una ficha externa, contrastar los datos con `src/con
 - dirección: Av. Tito Jaime 642, Tingo María, Huánuco, Perú;
 - RUC: 20615859312;
 - teléfono y WhatsApp: +51 948 261 382;
-- correo: breicorp@gmail.com;
+- correo: administracion@breicorp.com.pe;
 - web: https://breicorp.com.pe.
 
 Si un dato cambia, actualizar primero la fuente corporativa confirmada y luego las plataformas externas. Evitar variantes innecesarias de nombre, teléfono o dirección.

@@ -33,10 +33,10 @@ export const company = {
   whatsappMessage:
     "Hola, quiero conocer BREICORP y evaluar qué procesos de mi empresa puedo automatizar.",
   /** Correo general, visible y destinatario de formularios en esta fase. */
-  contactEmail: "breicorp@gmail.com",
+  contactEmail: "administracion@breicorp.com.pe",
   /** Alias temporales: todos los canales usan el correo general en Sprint 1B. */
-  salesEmail: "breicorp@gmail.com",
-  supportEmail: "breicorp@gmail.com",
+  salesEmail: "administracion@breicorp.com.pe",
+  supportEmail: "administracion@breicorp.com.pe",
   foundationYear: 2017,
   mission:
     "Impulsar el desarrollo empresarial en el Perú mediante soluciones integrales que combinan herramientas tecnológicas y gestión contable especializada, ayudando a emprendedores y MYPES a formalizarse, crecer y operar con seguridad.",

@@ -8,7 +8,7 @@ El Libro de Reclamaciones no debe publicarse como legalmente conforme hasta que 
 
 ## Correo
 
-Variables obligatorias: `RESEND_API_KEY`, `EMAIL_FROM` y `EMAIL_TO=breicorp@gmail.com`. `EMAIL_FROM` debe pertenecer a un dominio verificado en Resend. Antes de producción deben comprobarse SPF, DKIM, remitente autorizado, entrega a BREICORP, copia al consumidor y comportamiento ante rebotes. Nunca registrar claves o cabeceras de autorización.
+Variables obligatorias: `RESEND_API_KEY`, `EMAIL_FROM` y `EMAIL_TO=administracion@breicorp.com.pe`. `EMAIL_FROM` debe pertenecer a un dominio verificado en Resend. Antes de producción deben comprobarse SPF, DKIM, remitente autorizado, entrega a BREICORP, copia al consumidor y comportamiento ante rebotes. Nunca registrar claves o cabeceras de autorización.
 
 ## Analytics y privacidad
 

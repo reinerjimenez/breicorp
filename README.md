@@ -57,7 +57,7 @@ Principios de trabajo:
 | Inicio de operaciones | 2017 |
 | Dirección | Av. Tito Jaime 642, Tingo María — Huánuco, Perú |
 | Teléfono / WhatsApp | [+51 948 261 382](https://wa.me/51948261382) |
-| Correo | [breicorp@gmail.com](mailto:breicorp@gmail.com) |
+| Correo | [administracion@breicorp.com.pe](mailto:administracion@breicorp.com.pe) |
 
 ## Plataforma
 
@@ -176,7 +176,7 @@ Abre <http://localhost:3000> en el navegador.
 # Correo
 RESEND_API_KEY=your_key_here
 EMAIL_FROM=BREICORP <noreply@your_verified_domain.example>
-EMAIL_TO=breicorp@gmail.com
+EMAIL_TO=administracion@breicorp.com.pe
 
 # Entorno: mantener staging hasta autorizar producción
 SITE_ENV=staging
@@ -190,7 +190,7 @@ NEXT_PUBLIC_GSC_VERIFICATION=
 | --- | --- |
 | `RESEND_API_KEY` | Autoriza la entrega de correos mediante Resend. |
 | `EMAIL_FROM` | Remitente perteneciente a un dominio verificado en Resend. |
-| `EMAIL_TO` | Destinatario general y de solicitudes; actualmente `breicorp@gmail.com`. |
+| `EMAIL_TO` | Destinatario general y de solicitudes: `administracion@breicorp.com.pe`. |
 | `SITE_ENV` | Controla indexación y headers exclusivos de producción. |
 | `NEXT_PUBLIC_GA_ID` | Identificador opcional de Google Analytics 4. |
 | `NEXT_PUBLIC_GSC_VERIFICATION` | Código opcional de verificación de Search Console. |
@@ -223,7 +223,7 @@ git status
 ### Solicitud de demo
 
 ```text
-Formulario → Route Handler → validación → Resend → breicorp@gmail.com
+Formulario → Route Handler → validación → Resend → administracion@breicorp.com.pe
 ```
 
 El servidor aplica límites de longitud, normalización, validación, honeypot y rate limiting ligero. Si las credenciales de correo faltan o la entrega falla, el endpoint responde con error; no simula un envío exitoso.
@@ -344,7 +344,7 @@ No existe una licencia open source asociada al repositorio.
 
 Tingo María, Huánuco, Perú
 
-- Email: [breicorp@gmail.com](mailto:breicorp@gmail.com)
+- Email: [administracion@breicorp.com.pe](mailto:administracion@breicorp.com.pe)
 - WhatsApp: [+51 948 261 382](https://wa.me/51948261382)
 - Web futura: [breicorp.com.pe](https://breicorp.com.pe)
 - Demo: [demo.breicorp.pe](https://demo.breicorp.pe)

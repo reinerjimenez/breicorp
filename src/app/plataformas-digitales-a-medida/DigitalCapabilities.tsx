@@ -30,9 +30,9 @@ const artwork: Partial<Record<Visual, Artwork>> = {
 };
 
 const solutions = [
-  { visual: "web", icon: Globe2, title: "Páginas web", text: "Presenta tus servicios y facilita que tus clientes encuentren información, hagan consultas o te contacten." },
   { visual: "app", icon: Layers3, title: "Aplicaciones web", text: "Organiza tareas, información y flujos de trabajo con herramientas accesibles desde el navegador." },
   { visual: "system", icon: Blocks, title: "Sistemas internos", text: "Unifica reglas, vistas y procesos propios de tu equipo en una herramienta pensada para tu operación." },
+  { visual: "web", icon: Globe2, title: "Páginas web", text: "Presenta tus servicios y facilita que tus clientes encuentren información, hagan consultas o te contacten." },
   { visual: "automation", icon: Workflow, title: "Automatizaciones e IA", text: "Reduce tareas repetitivas e incorpora IA cuando aporte valor y sea técnicamente viable." },
 ] as const;
 
@@ -49,7 +49,7 @@ function VisualFrame({ visual, label, children }: { visual: Visual; label: strin
           sizes={
             visual === "hero"
               ? "(min-width: 1280px) 544px, (min-width: 1024px) 45vw, calc(100vw - 32px)"
-              : visual === "web" || visual === "automation"
+              : visual === "app" || visual === "automation"
                 ? "(min-width: 1280px) 640px, (min-width: 1024px) 52vw, (min-width: 768px) 44vw, calc(100vw - 72px)"
                 : "(min-width: 1280px) 440px, (min-width: 1024px) 37vw, (min-width: 768px) 44vw, calc(100vw - 72px)"
           }

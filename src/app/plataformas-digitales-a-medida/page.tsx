@@ -9,12 +9,14 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { SeoFaq } from "@/components/seo/SeoFaq";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { createPageMetadata, getWhatsAppUrl, siteMetadata } from "@/config/company";
+import { projectContact } from "@/config/projectContact";
 import { DigitalCapabilities, DigitalHeroVisual } from "./DigitalCapabilities";
 
 const path = "/plataformas-digitales-a-medida";
-const title = "Plataformas Digitales a Medida para Empresas";
+const title = "Desarrollo de software a medida en Perú";
 const description =
-  "Diseño y desarrollo de páginas web, aplicaciones web, sistemas internos y automatizaciones digitales, definidos según las necesidades y viabilidad de cada empresa.";
+  "Desarrollamos aplicaciones web y sistemas internos a medida para empresas en Perú. Cuéntanos qué proceso necesitas resolver y evaluamos tu proyecto.";
+const projectContactHref = `/contacto?servicio=${projectContact.query}`;
 
 const pageMetadata = createPageMetadata({
   title,
@@ -65,6 +67,21 @@ const stages = [
   },
 ];
 
+const projectExamples = [
+  {
+    title: "Portal para clientes",
+    text: "Reúne solicitudes, documentos y avisos de estado en un espacio al que cada cliente accede con su cuenta.",
+  },
+  {
+    title: "Sistema de aprobaciones internas",
+    text: "Define quién revisa cada solicitud, qué datos debe completar el equipo y cuándo se registra una decisión.",
+  },
+  {
+    title: "Seguimiento de solicitudes o pedidos",
+    text: "Consulta el estado de cada trámite o pedido, su responsable y las tareas pendientes desde una sola vista.",
+  },
+];
+
 const faq = [
   {
     question: "¿Qué tipo de soluciones digitales puede desarrollar BREICORP?",
@@ -99,14 +116,14 @@ export default function PlataformasDigitalesAMedidaPage() {
       <JsonLd
         type="Service"
         data={{
-          name: "Desarrollo de plataformas digitales a medida",
+          name: "Desarrollo de software a medida para empresas",
           description,
           url: `${siteMetadata.siteUrl}${path}`,
           areaServed: { "@type": "Country", name: "Perú" },
           serviceType: [
-            "Desarrollo de páginas web",
             "Desarrollo de aplicaciones web",
             "Sistemas internos personalizados",
+            "Desarrollo de páginas web",
             "Automatización digital",
           ],
         }}
@@ -115,8 +132,8 @@ export default function PlataformasDigitalesAMedidaPage() {
       <PageHeader
         path={path}
         badge="Desarrollo digital personalizado"
-        title="Plataformas digitales a medida"
-        description="Creamos páginas web, aplicaciones web, sistemas internos y automatizaciones según el trabajo que tu empresa necesita resolver. Cada proyecto comienza por entender la necesidad y definir un alcance viable."
+        title="Desarrollo de software a medida para empresas"
+        description="Creamos aplicaciones web y sistemas internos para empresas peruanas que necesitan una herramienta adaptada a su forma de trabajar. También evaluamos páginas web, integraciones y automatizaciones cuando el proyecto las requiere."
         breadcrumbs={[
           { label: "Servicios empresariales", href: "/servicios-empresariales" },
           { label: "Plataformas digitales a medida" },
@@ -125,17 +142,20 @@ export default function PlataformasDigitalesAMedidaPage() {
         actions={
           <>
             <Link
-              href="/contacto"
+              href={projectContactHref}
+              data-analytics-event="contact_click"
+              data-analytics-service={projectContact.analytics}
               className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-orange-600 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-orange-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-300"
             >
-              Conversar sobre mi proyecto
+              Cuéntanos tu proyecto
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <a
-              href={getWhatsAppUrl("Hola, quiero conversar sobre una solución digital a medida para mi empresa.")}
+              href={getWhatsAppUrl(projectContact.whatsappMessage)}
               target="_blank"
               rel="noopener noreferrer"
               data-analytics-event="whatsapp_click"
+              data-analytics-service={projectContact.analytics}
               className="inline-flex min-h-11 items-center justify-center rounded-xl border border-neutral-700 px-5 py-3 text-sm font-bold text-white transition-colors hover:border-emerald-400 hover:bg-emerald-400/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300"
             >
               Consultar por WhatsApp
@@ -146,13 +166,33 @@ export default function PlataformasDigitalesAMedidaPage() {
 
       <DigitalCapabilities />
 
+      <section aria-labelledby="project-examples" className="border-b border-slate-200 bg-white py-14 sm:py-18">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="text-xs font-bold uppercase tracking-widest text-orange-700">Ejemplos ilustrativos</p>
+          <h2 id="project-examples" className="mt-3 text-3xl font-black tracking-tight text-slate-950">
+            ¿Qué problema puede resolver un sistema a medida?
+          </h2>
+          <p className="mt-4 max-w-3xl leading-8 text-slate-600">
+            Estos escenarios ilustran el tipo de proyecto que podemos evaluar. No son casos de clientes ni funcionalidades incluidas por defecto.
+          </p>
+          <ul className="mt-8 grid gap-4 md:grid-cols-3">
+            {projectExamples.map((example) => (
+              <li key={example.title} className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
+                <h3 className="text-lg font-black text-slate-950">{example.title}</h3>
+                <p className="mt-2 text-sm leading-7 text-slate-600">{example.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section className="border-b border-neutral-800 bg-black py-14 text-white sm:py-18">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-5">
             <p className="text-xs font-bold uppercase tracking-widest text-orange-400">Tecnología con revisión humana</p>
             <h2 className="mt-3 text-3xl font-black tracking-tight">IA como apoyo al desarrollo, con criterio de programación</h2>
             <p className="mt-5 leading-8 text-neutral-300">
-              El programador puede utilizar herramientas de inteligencia artificial, incluido Codex, para apoyar tareas del proceso. La herramienta no sustituye la definición del proyecto ni la revisión técnica: cada entrega se evalúa frente al alcance acordado.
+              El programador puede utilizar herramientas de inteligencia artificial, incluido Codex, para apoyar tareas del proceso. La IA no sustituye la definición del proyecto ni la revisión técnica, y su uso no garantiza un plazo ni amplía el alcance acordado.
             </p>
           </div>
           <ol className="grid gap-4 sm:grid-cols-3 lg:col-span-7">
@@ -179,13 +219,13 @@ export default function PlataformasDigitalesAMedidaPage() {
               Antes de proponer un desarrollo, revisamos usuarios, tareas, datos, integraciones y prioridades. Con esa información se puede determinar si la idea es viable, qué conviene incluir primero y qué condiciones tendría el proyecto.
             </p>
             <p className="mt-4 leading-8 text-slate-600">
-              El costo y el plazo dependen del alcance y sus dependencias. No se confirman hasta revisar la solicitud y acordar los entregables.
+              La propuesta define las funciones incluidas, los criterios para probarlas, qué se entrega y en qué condiciones se ofrece soporte. El costo y el plazo se confirman después de revisar los requisitos y las dependencias.
             </p>
           </article>
           <aside className="rounded-2xl border border-orange-200 bg-white p-6 sm:p-8">
             <h3 className="text-xl font-black text-slate-950">¿Tu necesidad corresponde al ERP existente?</h3>
             <p className="mt-3 leading-7 text-slate-600">
-              BREICORP también ofrece su plataforma empresarial para ventas, inventario, facturación y procesos relacionados. Revisaremos si esa solución cubre tu caso antes de plantear un desarrollo independiente.
+              Si necesitas gestionar ventas, inventario y facturación y nuestro ERP ya cubre ese trabajo, conviene evaluar primero la plataforma existente. Si tu equipo requiere un flujo propio o una herramienta que el ERP no cubre, evaluamos un desarrollo a medida.
             </p>
             <Link href="/software-empresarial" className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-lg font-bold text-orange-700 hover:text-orange-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-600">
               Conocer el software empresarial <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -203,8 +243,8 @@ export default function PlataformasDigitalesAMedidaPage() {
             <h2 className="mt-2 text-2xl font-black sm:text-3xl">Cuéntanos qué necesitas resolver</h2>
             <p className="mt-3 leading-7 text-neutral-300">Revisaremos tu idea para definir si corresponde a una solución a medida y qué información hace falta para estimarla.</p>
           </div>
-          <Link href="/contacto" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-orange-600 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-orange-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-300">
-            Contactar a BREICORP <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          <Link href={projectContactHref} data-analytics-event="contact_click" data-analytics-service={projectContact.analytics} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-orange-600 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-orange-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-300">
+            Cuéntanos tu proyecto <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
       </section>

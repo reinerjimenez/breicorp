@@ -8,9 +8,10 @@ export async function POST(request: Request) {
   if (parsed.errors) return NextResponse.json({ error: parsed.errors[0] }, { status: 400 });
   if (parsed.data!.website) return NextResponse.json({ ok: true });
   const d = parsed.data!;
+  const title = d.service ? "Solicitud de software a medida" : "Solicitud de demostración";
   try {
     const optional = [["Empresa", d.companyName], ["RUC", d.ruc]].filter(([, value]) => value);
-    await sendToBreicorp("Nueva solicitud de demostración — BREICORP", ["Solicitud de demostración", "", `Nombre: ${d.name}`, `Celular / WhatsApp: ${d.phone}`, ...optional.map(([label, value]) => `${label}: ${value}`), `Correo: ${d.email}`, `Giro: ${d.sector}`, `Proceso a mejorar: ${d.message}`].join("\n"), d.email);
+    await sendToBreicorp(`Nueva ${title.toLowerCase()} — BREICORP`, [title, "", `Nombre: ${d.name}`, `Celular / WhatsApp: ${d.phone}`, ...optional.map(([label, value]) => `${label}: ${value}`), `Correo: ${d.email}`, `Giro: ${d.sector}`, `Proceso a mejorar: ${d.message}`].join("\n"), d.email);
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error("Demo email error", error);

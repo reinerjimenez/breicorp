@@ -1,6 +1,7 @@
 import { PageHeader } from "@/components/shared/PageHeader";
 import { ContactForm } from "@/components/shared/ContactForm";
 import { company, createPageMetadata, getWhatsAppUrl } from "@/config/company";
+import { projectContact } from "@/config/projectContact";
 import {
   Phone,
   Mail,
@@ -17,13 +18,24 @@ export const metadata = createPageMetadata({
   path: "/contacto",
 });
 
-export default function ContactoPage() {
+export default async function ContactoPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ servicio?: string | string[] }>;
+}) {
+  // Los parámetros de búsqueda se resuelven por solicitud en Next.js 15:
+  // https://nextjs.org/docs/15/app/api-reference/file-conventions/page#searchparams-optional
+  const isProject = (await searchParams).servicio === projectContact.query;
+  const service = isProject ? projectContact.analytics : undefined;
+
   return (
     <>
       <PageHeader
         badge="Atención Personalizada"
-        title="Agenda una demostración guiada de 15 minutos"
-        description="Te mostramos la plataforma funcionando en vivo con datos y comprobantes específicos para el rubro comercial de tu empresa."
+        title={isProject ? "Cuéntanos tu proyecto de software a medida" : "Agenda una demostración guiada de 15 minutos"}
+        description={isProject
+          ? "Describe qué proceso necesitas resolver. Revisaremos el objetivo, el alcance inicial y los datos que necesitamos para evaluar tu proyecto."
+          : "Te mostramos la plataforma funcionando en vivo con datos y comprobantes específicos para el rubro comercial de tu empresa."}
         breadcrumbs={[{ label: "Contacto" }]}
       />
 
@@ -32,7 +44,7 @@ export default function ContactoPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             {/* Form Column */}
             <div className="lg:col-span-7">
-              <ContactForm />
+              <ContactForm key={isProject ? "project" : "demo"} isProject={isProject} />
             </div>
 
             {/* Direct Channels Column */}
@@ -50,6 +62,7 @@ export default function ContactoPage() {
                       <a
                         href={`tel:${company.phone.replace(/\s+/g, "")}`}
                         data-analytics-event="contact_click"
+                        data-analytics-service={service}
                         className="text-slate-600 hover:text-orange-600 transition-colors"
                       >
                         {company.phone}
@@ -62,10 +75,11 @@ export default function ContactoPage() {
                     <div>
                       <div className="font-bold text-slate-900">WhatsApp Comercial</div>
                       <a
-                        href={getWhatsAppUrl()}
+                        href={getWhatsAppUrl(isProject ? projectContact.whatsappMessage : undefined)}
                         target="_blank"
                         rel="noopener noreferrer"
                         data-analytics-event="whatsapp_click"
+                        data-analytics-service={service}
                         className="text-emerald-700 font-semibold hover:underline"
                       >
                         Chatear con un asesor por WhatsApp →
@@ -80,6 +94,7 @@ export default function ContactoPage() {
                       <a
                         href={`mailto:${company.contactEmail}`}
                         data-analytics-event="contact_click"
+                        data-analytics-service={service}
                         className="text-slate-600 hover:text-orange-600"
                       >
                         {company.contactEmail}
@@ -115,20 +130,20 @@ export default function ContactoPage() {
               {/* What happens next box */}
               <div className="bg-slate-900 text-white rounded-3xl p-6 border border-slate-800 space-y-3">
                 <div className="font-bold text-sm text-orange-300">
-                  ¿Qué ocurre tras solicitar una demo?
+                  {isProject ? "¿Qué ocurre tras enviar tu proyecto?" : "¿Qué ocurre tras solicitar una demo?"}
                 </div>
                 <div className="space-y-2 text-xs text-orange-100">
                   <div className="flex items-start gap-2">
                     <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                    <span>Coordinamos contigo la fecha y el alcance de la demostración.</span>
+                    <span>{isProject ? "Revisamos el problema que quieres resolver y quién usará la solución." : "Coordinamos contigo la fecha y el alcance de la demostración."}</span>
                   </div>
                   <div className="flex items-start gap-2">
                     <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                    <span>Configuramos la sesión con el catálogo y comprobantes de tu rubro.</span>
+                    <span>{isProject ? "Conversamos contigo sobre el alcance, los sistemas existentes y los requisitos prioritarios." : "Configuramos la sesión con el catálogo y comprobantes de tu rubro."}</span>
                   </div>
                   <div className="flex items-start gap-2">
                     <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                    <span>Sin presiones de compra ni contratos forzosos.</span>
+                    <span>{isProject ? "Si la propuesta es viable, definimos qué información hace falta para cotizarla." : "Sin presiones de compra ni contratos forzosos."}</span>
                   </div>
                 </div>
               </div>

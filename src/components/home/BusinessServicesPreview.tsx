@@ -37,6 +37,12 @@ export function BusinessServicesPreview() {
             <Link href="/software-empresarial" className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-xl border border-neutral-700 px-5 py-3 text-sm font-bold transition-colors hover:border-orange-500 hover:text-orange-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-300">
               Conocer la plataforma <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
+            <p className="mt-5 text-sm leading-7 text-neutral-300">
+              Si necesitas una aplicación web o un sistema interno propio, conoce nuestro{" "}
+              <Link href="/plataformas-digitales-a-medida" className="rounded-sm font-bold text-orange-300 underline underline-offset-4 hover:text-orange-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-300">
+                desarrollo de software a medida
+              </Link>.
+            </p>
           </article>
 
           <article className="overflow-hidden rounded-3xl border border-slate-200 bg-slate-50 shadow-sm">

@@ -1,10 +1,12 @@
 import "server-only";
+import { projectContact } from "@/config/projectContact";
 
 type FieldRule = { label: string; min?: number; max: number; required?: boolean };
 
 export type DemoRequest = {
   name: string; phone: string; companyName: string; ruc: string; email: string;
   sector: string; message: string; website?: string;
+  service?: typeof projectContact.query;
 };
 
 export type ComplaintRequest = {
@@ -29,6 +31,8 @@ export function parseDemo(input: unknown): { data?: DemoRequest; errors?: string
     message: strip(body.message, 1000), website: strip(body.website, 200),
   };
   const errors: string[] = [];
+  if (body.service === projectContact.query) data.service = projectContact.query;
+  else if (body.service !== undefined) errors.push("El servicio indicado no es válido.");
   required(data.name, { label: "Nombre y apellidos", max: 100 }, errors);
   required(data.phone, { label: "Celular", max: 25 }, errors);
   required(data.email, { label: "Correo", max: 120 }, errors);

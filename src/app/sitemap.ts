@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/software-empresarial",
     "/software-empresarial-tingo-maria",
     "/servicios-empresariales",
+    "/plataformas-digitales-a-medida",
     "/asesoria-financiera",
     "/analisis-financiero",
     "/educacion-financiera",

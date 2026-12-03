@@ -106,6 +106,11 @@ export const mainNav: NavItem[] = [
         href: "/creacion-de-empresas",
         description: "Constitución y formalización",
       },
+      {
+        label: "Plataformas digitales a medida",
+        href: "/plataformas-digitales-a-medida",
+        description: "Desarrollo digital para necesidades específicas",
+      },
     ],
   },
   {
@@ -194,6 +199,7 @@ export const mobileNav: NavItem[] = [
       { label: "Finanzas", href: "/asesoria-financiera" },
       { label: "Contabilidad", href: "/contabilidad-empresas" },
       { label: "Crear empresa", href: "/creacion-de-empresas" },
+      { label: "Plataformas digitales a medida", href: "/plataformas-digitales-a-medida" },
       { label: "Ver todos los servicios", href: "/servicios-empresariales" },
     ],
   },

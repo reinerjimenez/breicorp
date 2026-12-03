@@ -23,6 +23,7 @@ const platformLinks = [
 ] as const;
 
 const serviceLinks = [
+  { href: "/plataformas-digitales-a-medida", label: "Plataformas digitales a medida", featured: true },
   { href: "/asesoria-financiera", label: "Asesoría financiera" },
   { href: "/consultoria-empresarial", label: "Consultoría empresarial" },
   { href: "/asesoria-legal-empresas", label: "Asesoría legal" },
@@ -208,7 +209,9 @@ export function Footer() {
             <ul className="divide-y divide-slate-900 lg:divide-y-0">
               {serviceLinks.map((item) => (
                 <li key={item.href}>
-                  <FooterNavLink href={item.href}>{item.label}</FooterNavLink>
+                  <FooterNavLink href={item.href} featured={"featured" in item}>
+                    {item.label}
+                  </FooterNavLink>
                 </li>
               ))}
             </ul>

@@ -1,0 +1,200 @@
+.section {
+  padding-block: clamp(3.5rem, 7vw, 6.5rem);
+  background: radial-gradient(ellipse at 90% 0%, var(--color-brand-orange-subtle), transparent 36%), var(--color-slate-50);
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 1.25rem;
+  background: radial-gradient(ellipse at 95% 0%, rgb(238 60 6 / 15%), transparent 60%), #171717;
+}
+
+.card:nth-child(4) {
+  background: radial-gradient(ellipse at 12% 0%, rgb(238 60 6 / 24%), transparent 68%), #171717;
+}
+
+.frame,
+.heroVisual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 0.875rem;
+  background-color: rgb(0 0 0 / 35%);
+  background-image: linear-gradient(rgb(255 255 255 / 5%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 5%) 1px, transparent 1px);
+  background-size: 1.25rem 1.25rem;
+  color: var(--color-orange-400);
+}
+
+.frame {
+  margin-top: auto;
+  aspect-ratio: 2 / 1;
+  max-height: 13rem;
+}
+
+.heroVisual {
+  aspect-ratio: 1.44;
+  border-radius: 1.25rem;
+  background-color: rgb(25 14 10 / 88%);
+  box-shadow: inset 0 1px rgb(255 255 255 / 8%);
+}
+
+.frameLabel,
+.frameCaption {
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 0.875rem;
+  color: #ddd;
+  background: rgb(15 15 15 / 72%);
+  font: 600 0.625rem/1.25 var(--font-mono, monospace);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.frameLabel {
+  border-bottom: 1px solid rgb(255 255 255 / 12%);
+}
+
+.frameCaption {
+  border-top: 1px solid rgb(255 255 255 / 12%);
+}
+
+.frameLabel span {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  background: var(--color-brand-orange);
+}
+
+.heroDiagram {
+  position: relative;
+  display: grid;
+  flex: 1;
+  place-items: center;
+  background: radial-gradient(circle, rgb(238 60 6 / 23%), transparent 65%);
+}
+
+.core {
+  z-index: 1;
+  display: grid;
+  width: clamp(2.75rem, 8vw, 4.5rem);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgb(238 60 6 / 65%);
+  border-radius: 25%;
+  background: #24130e;
+}
+
+.diagramLabels {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: space-between;
+  justify-items: start;
+  padding: 0.75rem;
+}
+
+.diagramLabels span,
+.flow span {
+  padding: 0.375rem 0.5rem;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 0.375rem;
+  background: #201b19;
+  color: #f5f5f5;
+  font-size: 0.6875rem;
+}
+
+.diagramLabels span:nth-child(even) {
+  justify-self: end;
+}
+
+.mockup {
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+}
+
+.code,
+.flow {
+  display: grid;
+  align-content: center;
+  flex: 1;
+  padding: 0.75rem;
+}
+
+.code {
+  justify-items: start;
+  padding-inline: clamp(0.75rem, 4vw, 2.5rem);
+  color: white;
+  font: 0.6875rem/1.45 var(--font-mono, monospace);
+}
+
+.code span { color: #aaa; }
+.code b { color: var(--color-orange-300); }
+
+.flow {
+  grid-template-columns: max-content minmax(0.375rem, 2.5rem) max-content minmax(0.375rem, 2.5rem) max-content;
+  align-items: center;
+  justify-content: center;
+}
+
+.flow i {
+  height: 1px;
+  background-color: currentColor;
+}
+
+@media (min-width: 48rem) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 64rem) {
+  .grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .card { grid-column: span 5; }
+  .card:is(:first-child, :last-child) { grid-column: span 7; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover { border-color: rgb(238 60 6 / 65%); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) and (pointer: fine) {
+    .card {
+      transition: transform 180ms var(--ease-out-expo), border-color 180ms var(--ease-out-expo);
+    }
+    .card:hover { transform: translateY(-3px); }
+  }
+
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 65%) {
+    .card > :first-child, .frame {
+      animation-name: enter;
+      animation-duration: auto;
+      animation-timing-function: var(--ease-out-expo);
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+  }
+}
+
+@keyframes enter {
+  from { opacity: 0.55; translate: 0 0.625rem; }
+  to { opacity: 1; translate: none; }
+}

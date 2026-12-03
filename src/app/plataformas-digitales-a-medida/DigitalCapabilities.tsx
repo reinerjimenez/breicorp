@@ -33,7 +33,7 @@ const solutions = [
   { visual: "app", icon: Layers3, title: "Aplicaciones web", text: "Organiza tareas, información y flujos de trabajo con herramientas accesibles desde el navegador." },
   { visual: "system", icon: Blocks, title: "Sistemas internos", text: "Unifica reglas, vistas y procesos propios de tu equipo en una herramienta pensada para tu operación." },
   { visual: "web", icon: Globe2, title: "Páginas web", text: "Presenta tus servicios y facilita que tus clientes encuentren información, hagan consultas o te contacten." },
-  { visual: "automation", icon: Workflow, title: "Automatizaciones e IA", text: "Reduce tareas repetitivas e incorpora IA cuando aporte valor y sea técnicamente viable." },
+  { visual: "automation", icon: Workflow, title: "Automatización de procesos", text: "Reduce tareas repetitivas con flujos que conectan pasos, aplican reglas y avisan cuándo se necesita una revisión." },
 ] as const;
 
 function VisualFrame({ visual, label, children }: { visual: Visual; label: string; children: ReactNode }) {

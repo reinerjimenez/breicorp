@@ -1,9 +1,9 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  Bot,
-  Code2,
-  GitBranch,
+  ClipboardList,
+  MessageSquare,
+  PackageCheck,
 } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SeoFaq } from "@/components/seo/SeoFaq";
@@ -51,19 +51,19 @@ export const metadata = {
 
 const stages = [
   {
-    icon: GitBranch,
+    icon: MessageSquare,
     title: "Entender la necesidad",
     text: "Revisamos el problema, quién utilizará la solución y cómo se realiza hoy el trabajo.",
   },
   {
-    icon: Code2,
+    icon: ClipboardList,
     title: "Definir el alcance",
-    text: "Acordamos funciones prioritarias, información necesaria, dependencias y criterios de revisión.",
+    text: "Acordamos las funciones prioritarias, qué se entregará y cómo comprobaremos que cumple lo definido.",
   },
   {
-    icon: Bot,
-    title: "Desarrollar y revisar",
-    text: "El programador implementa la solución y puede apoyarse en herramientas de IA, incluido Codex, con revisión técnica humana.",
+    icon: PackageCheck,
+    title: "Desarrollar, probar y entregar",
+    text: "Construimos la solución, probamos los flujos acordados y revisamos contigo el resultado antes de la entrega.",
   },
 ];
 
@@ -86,12 +86,12 @@ const faq = [
   {
     question: "¿Qué tipo de soluciones digitales puede desarrollar BREICORP?",
     answer:
-      "Podemos evaluar páginas web, aplicaciones web, sistemas internos, automatizaciones e incorporación de funciones con inteligencia artificial. La solución concreta depende del objetivo, el alcance y la viabilidad técnica.",
+      "Podemos evaluar páginas web, aplicaciones web, sistemas internos y automatizaciones. La solución concreta depende del objetivo, el alcance y la viabilidad técnica.",
   },
   {
-    question: "¿La inteligencia artificial desarrolla el proyecto por sí sola?",
+    question: "¿Qué recibe mi empresa al finalizar el proyecto?",
     answer:
-      "No. Las herramientas de inteligencia artificial pueden apoyar ciertas tareas de desarrollo, pero el programador define la solución, revisa el código y valida el resultado dentro del alcance acordado.",
+      "Recibes la solución con las funciones acordadas y probadas. La propuesta especifica qué incluye la entrega y en qué condiciones se ofrece soporte.",
   },
   {
     question: "¿Puedo solicitar una solución aunque todavía no tenga todos los requisitos?",
@@ -189,10 +189,10 @@ export default function PlataformasDigitalesAMedidaPage() {
       <section className="border-b border-neutral-800 bg-black py-14 text-white sm:py-18">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-5">
-            <p className="text-xs font-bold uppercase tracking-widest text-orange-400">Tecnología con revisión humana</p>
-            <h2 className="mt-3 text-3xl font-black tracking-tight">IA como apoyo al desarrollo, con criterio de programación</h2>
+            <p className="text-xs font-bold uppercase tracking-widest text-orange-400">Cómo trabajamos</p>
+            <h2 className="mt-3 text-3xl font-black tracking-tight">De tu necesidad a una solución lista para usar</h2>
             <p className="mt-5 leading-8 text-neutral-300">
-              El programador puede utilizar herramientas de inteligencia artificial, incluido Codex, para apoyar tareas del proceso. La IA no sustituye la definición del proyecto ni la revisión técnica, y su uso no garantiza un plazo ni amplía el alcance acordado.
+              Primero entendemos cómo trabaja tu equipo y qué necesita mejorar. Acordamos qué debe hacer la solución y la probamos antes de entregarla, para que puedas comprobar que responde a lo definido.
             </p>
           </div>
           <ol className="grid gap-4 sm:grid-cols-3 lg:col-span-7">
